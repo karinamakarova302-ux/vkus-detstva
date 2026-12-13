@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кафе «Вкус детства» — Шатура</title>
+<style>
+:root{
+  --cream:#FFF6E9; --caramel:#C98A3D; --caramel-d:#9A6420; --vanilla:#F7E7C8;
+  --berry:#B23A48; --choco:#4A2C1A; --soft:#FFEFD2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Georgia',serif;color:var(--choco);background:var(--cream);overflow-x:hidden}
+h1,h2,h3{font-family:'Georgia',serif}
+img{display:block}
+
+/* ===== ШАПКА ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 4%;background:rgba(255,246,233,.92);backdrop-filter:blur(8px);box-shadow:0 2px 18px rgba(74,44,26,.12)}
+.logo{font-size:1.25rem;font-weight:700;color:var(--caramel-d);letter-spacing:.5px}
+.logo span{color:var(--berry)}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;color:var(--choco);font-size:.95rem;font-family:'Verdana',sans-serif;transition:.25s}
+nav a:hover{color:var(--caramel)}
+.burger{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--caramel-d)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--caramel),var(--berry));color:#fff;text-decoration:none;
+  padding:12px 26px;border-radius:40px;font-family:'Verdana',sans-serif;font-size:.95rem;box-shadow:0 6px 18px rgba(178,58,72,.35);
+  transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(178,58,72,.45)}
+
+/* ===== ОБЛОЖКА ===== */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:url("https://commons.wikimedia.org/wiki/Special:FilePath/Milkshakes%20at%20Mels%20Diner.jpg?width=1200") center/cover no-repeat;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,22,10,.72),rgba(42,22,10,.45) 55%,rgba(255,246,233,.95))}
+.hero-in{position:relative;z-index:2;text-align:center;padding:120px 20px 90px;max-width:760px}
+.hero-in h1{font-size:clamp(2.2rem,6vw,4rem);color:#FFF6E9;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.hero-in h1 em{font-style:italic;color:var(--vanilla)}
+.hero-in p{margin:18px auto 30px;color:#F3E4CB;font-size:1.15rem;max-width:560px;line-height:1.6}
+.hero-badge{display:inline-block;background:rgba(255,246,233,.92);color:var(--caramel-d);border-radius:30px;
+  padding:9px 20px;font-family:'Verdana',sans-serif;font-size:.9rem;margin-bottom:20px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.bubbles span{position:absolute;bottom:-60px;border-radius:50%;background:rgba(255,246,233,.28);
+  border:1px solid rgba(255,246,233,.4);animation:rise linear infinite;z-index:1}
+@keyframes rise{to{transform:translateY(-115vh)}}
+
+/* ===== ОБЩЕЕ ===== */
+section{padding:80px 6%}
+.sect-title{text-align:center;font-size:clamp(1.7rem,4vw,2.5rem);color:var(--caramel-d);margin-bottom:14px}
+.sect-sub{text-align:center;color:#8A6A4A;max-width:620px;margin:0 auto 48px;line-height:1.6;font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.on{opacity:1;transform:none}
+.wave{display:block;width:100%;height:60px}
+
+/* ===== О КАФЕ ===== */
+.about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;max-width:1050px;margin:0 auto}
+.about-photo{border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(74,44,26,.25);transform:rotate(-1.5deg);transition:.4s}
+.about-photo:hover{transform:rotate(0) scale(1.02)}
+.about-photo img{width:100%;height:340px;object-fit:cover}
+.about-text p{line-height:1.75;color:#5C4230;font-size:1.06rem;margin-bottom:14px}
+.about-text .accent{color:var(--berry);font-style:italic}
+.stars{color:var(--caramel);letter-spacing:2px;font-size:1.15rem}
+
+/* ===== МЕНЮ ===== */
+.menu{background:linear-gradient(180deg,var(--soft),#FFF9F0)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px;max-width:1150px;margin:0 auto}
+.dish{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 26px rgba(74,44,26,.12);
+  transition:transform .35s,box-shadow .35s;cursor:default}
+.dish:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 20px 40px rgba(74,44,26,.22)}
+.dish img{width:100%;height:190px;object-fit:cover;transition:transform .5s}
+.dish:hover img{transform:scale(1.07)}
+.dish-body{padding:18px 20px 22px}
+.dish-body h3{font-size:1.12rem;color:var(--caramel-d);margin-bottom:6px}
+.dish-body p{font-size:.92rem;color:#7A5E44;line-height:1.5}
+.dish-body .price{display:block;margin-top:10px;font-weight:700;color:var(--berry);font-family:'Verdana',sans-serif;font-size:.98rem}
+.hit{position:relative}
+.hit::after{content:"Хит!";position:absolute;top:14px;right:14px;background:var(--berry);color:#fff;
+  font-family:'Verdana',sans-serif;font-size:.72rem;padding:5px 12px;border-radius:20px;box-shadow:0 4px 10px rgba(178,58,72,.4)}
+.menu-note{text-align:center;margin-top:30px;color:#9A7B5C;font-size:.9rem;font-style:italic}
+
+/* ===== АТМОСФЕРА ===== */
+.atmos{background:var(--choco)}
+.atmos .sect-title{color:var(--vanilla)}
+.atmos .sect-sub{color:#D9C2A4}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;max-width:1050px;margin:0 auto}
+.gal figure{position:relative;border-radius:18px;overflow:hidden;cursor:pointer;margin:0}
+.gal img{width:100%;height:230px;object-fit:cover;transition:transform .6s;filter:sepia(.15)}
+.gal:hover img{transform:scale(1.08);filter:none}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:14px;background:linear-gradient(transparent,rgba(42,22,10,.85));
+  color:#FFF6E9;font-size:.85rem;font-family:'Verdana',sans-serif}
+
+/* ===== ОТЗЫВЫ ===== */
+.reviews{background:var(--cream)}
+.stats{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;margin-bottom:44px}
+.stat{text-align:center}
+.stat b{display:block;font-size:2.4rem;color:var(--caramel)}
+.stat span{color:#8A6A4A;font-size:.9rem;font-family:'Verdana',sans-serif}
+.slider{position:relative;max-width:680px;margin:0 auto;min-height:210px}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .7s;background:#fff;border-radius:22px;
+  padding:32px 38px;box-shadow:0 12px 32px rgba(74,44,26,.14);text-align:center}
+.slide.on{opacity:1;position:relative}
+.slide .stars{font-size:1.3rem}
+.slide p{margin:14px 0 16px;line-height:1.6;color:#5C4230;font-style:italic}
+.slide .who{font-family:'Verdana',sans-serif;font-size:.9rem;color:var(--caramel-d)}
+.slide .date{color:#A78D70;font-size:.8rem}
+.dots{text-align:center;margin-top:22px}
+.dots button{width:12px;height:12px;border-radius:50%;border:none;margin:0 5px;cursor:pointer;
+  background:#E4CDA9;transition:.3s}
+.dots button.on{background:var(--berry);transform:scale(1.25)}
+
+/* ===== БРОНЬ ===== */
+.book{background:linear-gradient(135deg,#FFE9CB,#FFD9C4)}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;max-width:1000px;margin:0 auto;align-items:center}
+.book form{background:#fff;border-radius:24px;padding:34px;box-shadow:0 16px 40px rgba(74,44,26,.18)}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:'Verdana',sans-serif;font-size:.85rem;color:#8A6A4A;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 16px;border:2px solid #EADCC3;border-radius:12px;
+  font-size:1rem;background:#FFFCF6;color:var(--choco);outline:none;transition:.25s;font-family:'Verdana',sans-serif}
+.field input:focus,.field select:focus{border-color:var(--caramel);box-shadow:0 0 0 4px rgba(201,138,61,.15)}
+.ok-msg{display:none;background:#E8F6E8;color:#2E7D32;border-radius:14px;padding:14px 18px;margin-top:14px;
+  font-family:'Verdana',sans-serif;font-size:.92rem}
+.book-side p{color:#5C4230;line-height:1.7;margin-bottom:16px}
+
+/* ===== КОНТАКТЫ ===== */
+.contacts{background:var(--choco);color:#FFF6E9}
+.contacts .sect-title{color:var(--vanilla)}
+.c-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;max-width:1050px;margin:0 auto;align-items:start}
+.c-card{background:rgba(255,246,233,.07);border:1px solid rgba(247,231,200,.2);border-radius:20px;padding:28px}
+.c-card h3{color:var(--vanilla);margin-bottom:14px;font-size:1.1rem}
+.hours{list-style:none;font-family:'Verdana',sans-serif;font-size:.92rem}
+.hours li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(247,231,200,.18)}
+.hours li:last-child{border:none}
+.hours .t{color:#E8CF9F}
+.addr{margin-top:18px;font-size:.95rem;line-height:1.6;color:#EAD8BC}
+.addr b{color:var(--vanilla)}
+.phone-note{margin-top:16px;font-size:.85rem;color:#C9A97E;font-style:italic}
+.map{border-radius:20px;overflow:hidden;min-height:380px;border:1px solid rgba(247,231,200,.25)}
+.map iframe{width:100%;height:380px;border:0}
+
+/* ===== ПОДВАЛ ===== */
+footer{background:#2E1B0E;color:#C9A97E;text-align:center;padding:30px 6%;font-family:'Verdana',sans-serif;font-size:.82rem;line-height:1.8}
+footer a{color:var(--vanilla)}
+
+/* ===== АДАПТИВ ===== */
+@media(max-width:860px){
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:#FFF6E9;flex-direction:column;padding:20px;gap:16px;box-shadow:0 12px 24px rgba(0,0,0,.12)}
+  nav.open{display:flex}
+  .burger{display:block}
+  .about-grid,.book-grid,.c-grid{grid-template-columns:1fr}
+  section{padding:60px 6%}
+}
+@media(max-width:480px){.dish img{height:160px}.gal img{height:180px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Вкус <span>детства</span></div>
+  <nav id="nav">
+    <a href="#about">О кафе</a>
+    <a href="#menu">Меню</a>
+    <a href="#atmos">Атмосфера</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:14px">
+    <a class="btn" href="#book" style="padding:10px 20px">Забронировать</a>
+    <button class="burger" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- ОБЛОЖКА -->
+<div class="hero">
+  <div class="bubbles" id="bubbles"></div>
+  <div class="hero-in">
+    <span class="hero-badge">☕ Кафе в самом центре Шатуры · пр. Ильича, 15</span>
+    <h1>Вкус <em>детства</em> — снова в один глоток</h1>
+    <p>Тот самый молочный коктейль с кофейным сиропом: густой, через трубочку еле тянется.
+       Тёплая выпечка, пломбир в вафельном стаканчике и стены, помнящие старую Шатуру.</p>
+    <a class="btn" href="#menu">Смотреть меню</a>
+  </div>
+</div>
+
+<!-- О КАФЕ -->
+<section class="about" id="about">
+  <h2 class="sect-title reveal">Маленькое кафе с большой памятью</h2>
+  <p class="sect-sub reveal">Всё, как вы помните: стаканчик пломбира на верандашке, пирожок с повидлом за копейки и место, где всегда найдётся полчаса на коктейль.</p>
+  <div class="about-grid">
+    <div class="about-photo reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Children%20sharing%20a%20milkshake.jpg?width=800" alt="Дети делятся молочным коктейлем" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="about-text reveal">
+      <p class="stars">★★★★☆&nbsp; 4,4 из 5 — по оценкам гостей на Яндекс Картах</p>
+      <p>Кафе «Вкус детства» — место, где можно насладиться молочным коктейлем с кофейным сиропом,
+         который вызывает воспоминания о детстве. Гости пишут: коктейль «густой и плотный, через трубочку еле тянется».</p>
+      <p>В меню — десерты, выпечка и разнообразные коктейли. Плюс сытное: пирожки, сосиска в тесте, салаты и супы.
+         Кофе можно взять с собой — как раз к электричке или автобусу.</p>
+      <p class="accent">Пространство оформлено с ностальгическим акцентом: на стенах — исторические фотографии Шатуры.
+         Есть детский уголок и летняя веранда.</p>
+    </div>
+  </div>
+</section>
+
+<!-- МЕНЮ -->
+<section class="menu" id="menu">
+  <h2 class="sect-title reveal">Меню, которое пахнет детством</h2>
+  <p class="sect-sub reveal">Десерты и выпечка — каждый день. Сытное — к обеду. Цены приятно советских масштабов, но всё же современные: чек около 500 ₽.</p>
+  <div class="menu-grid">
+    <article class="dish hit reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Milkshake%20with%20metal%20mixing%20cup.jpg?width=800" alt="Молочный коктейль с кофейным сиропом" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#E8CFA5,#D8B98B)';this.remove()"><div class="dish-body"><h3>Фирменный коктейль с кофейным сиропом</h3><p>Густой, плотный, со вкусом кофе — тот самый «вкус детства».</p><span class="price">≈ 150 ₽</span></div></article>
+    <article class="dish reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ice-cream-wafer-cone.jpeg?width=800" alt="Мороженое в вафельном стаканчике" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#F2E3C8,#E5D0A8)';this.remove()"><div class="dish-body"><h3>Пломбир в вафельном стаканчике</h3><p>Классическое мороженое, как из ларька напротив школы.</p><span class="price">≈ 100 ₽</span></div></article>
+    <article class="dish reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Piroshki.JPG?width=800" alt="Пирожки печёные" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#EED9B8,#DFC294)';this.remove()"><div class="dish-body"><h3>Пирожок с повидлом</h3><p>Печёный, с домашней начинкой. Есть и с капустой.</p><span class="price">≈ 60 ₽</span></div></article>
+    <article class="dish reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D1%81%D0%B8%D1%81%D0%BA%D0%B8%20%D0%B2%20%D1%82%D0%B5%D1%81%D1%82%D0%B5.jpg?width=800" alt="Сосиска в тесте" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#EBCB9F,#D9AF7F)';this.remove()"><div class="dish-body"><h3>Сосиска в тесте</h3><p>Тёплая, с золотистой корочкой — идеальный перекус в дороге.</p><span class="price">≈ 90 ₽</span></div></article>
+    <article class="dish reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Etoile%20Patisserie.jpg?width=800" alt="Витрина с выпечкой" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#F0DDBC,#E0C79C)';this.remove()"><div class="dish-body"><h3>Свежая выпечка</h3><p>Недорогая, к кофе и чаю — витрина обновляется каждый день.</p><span class="price">от 50 ₽</span></div></article>
+    <article class="dish reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tomato%20Cucumber%20Salad.jpg?width=800" alt="Овощной салат" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#DDE8C8,#C8D9A8)';this.remove()"><div class="dish-body"><h3>Салаты</h3><p>Свежие овощные — на обед или к семейному столу на веранде.</p><span class="price">от 120 ₽</span></div></article>
+    <article class="dish reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Soup%20bowl.jpg?width=800" alt="Тарелка горячего супа" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#EBD9B4,#D8BC8E)';this.remove()"><div class="dish-body"><h3>Супы</h3><p>Горячий обед в перерыв между электричками.</p><span class="price">от 140 ₽</span></div></article>
+    <article class="dish reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cafe%20Interior%20Design.jpg?width=800" alt="Уютный интерьер кафе" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#E3CFA8,#CDB183)';this.remove()"><div class="dish-body"><h3>Кофе с собой</h3><p>«Уютное место с вкусным кофе» — хвалят гости на картах.</p><span class="price">от 90 ₽</span></div></article>
+  </div>
+  <p class="menu-note">* Цены ориентировочные, по отзывам гостей и среднему чеку ~500 ₽. Точный прайс уточним у заказчика перед публикацией.</p>
+</section>
+
+<!-- АТМОСФЕРА -->
+<section class="atmos" id="atmos">
+  <h2 class="sect-title reveal">Атмосфера из прошлого</h2>
+  <p class="sect-sub reveal">На стенах кафе — исторические фотографии Шатуры. Садитесь за столик — и вы на старой Ильича.</p>
+  <div class="gal">
+    <figure class="reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Milkshake%20cherry%20closeup.jpg?width=800" alt="Молочный коктейль крупным планом" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#6B4326,#4A2C1A)';this.remove()"><figcaption>Коктейль, ради которого возвращаются</figcaption></figure>
+    <figure class="reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cafe%20Interior%20Design.jpg?width=800" alt="Уютный зал кафе" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#6B4326,#4A2C1A)';this.remove()"><figcaption>Уютный зал на всю семью</figcaption></figure>
+    <figure class="reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Children%20sharing%20a%20milkshake.jpg?width=800" alt="Дети с молочным коктейлем" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#6B4326,#4A2C1A)';this.remove()"><figcaption>Дети и взрослые — за одним стаканом</figcaption></figure>
+    <figure class="reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shatura%20brick%20architecture%20%2812058378746%29.jpg?width=800" alt="Историческая архитектура Шатуры" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,#6B4326,#4A2C1A)';this.remove()"><figcaption>Старая Шатура — на стенах кафе</figcaption></figure>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section class="reviews" id="reviews">
+  <h2 class="sect-title reveal">Что говорят гости</h2>
+  <p class="sect-sub reveal">81 отзыв и 208 оценок на Яндекс Картах. Отзывы взяты с реальной карточки заведения.</p>
+  <div class="stats reveal">
+    <div class="stat"><b>4,4</b><span>рейтинг</span></div>
+    <div class="stat"><b>208</b><span>оценок</span></div>
+    <div class="stat"><b>89%</b><span>положительных отзывов о еде</span></div>
+  </div>
+  <div class="slider reveal">
+    <div class="slide on"><div class="stars">★★★★★</div><p>«Уютное место с вкусным кофе и мороженым. Недорогая выпечка… Рекомендую кофейный коктейль. Хит — молочный коктейль с кофейным сиропом: густой и плотный, через трубочку еле тянется».</p><div class="who">— Олег Середкин</div><div class="date">Яндекс Карты, 25 августа 2025</div></div>
+    <div class="slide"><div class="stars">★★★★★</div><p>«Очень удобно коротать время в периоды перерывов электричек в Москву и автобусов… Пространство оформлено с ностальгическим акцентом — на стенах исторические фотографии Шатуры».</p><div class="who">— Михаил П.</div><div class="date">Яндекс Еда, отзыв о заведении</div></div>
+    <div class="slide"><div class="stars">★★★★☆</div><p>«Отличное кафе, спокойное и доброе место. Кормят быстро, неплохо и недорого».</p><div class="who">— Оксана</div><div class="date">Яндекс Карты, 18 июня 2023</div></div>
+    <div class="slide"><div class="stars">★★★★★</div><p>«Вкуснейшие коктейли! Приятная обстановка, где-то рядом и близко до вокзала. Советую всем!»</p><div class="who">— Гость кафе</div><div class="date">Яндекс Карты</div></div>
+  </div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<!-- БРОНЬ -->
+<section class="book" id="book">
+  <div class="book-grid">
+    <div class="book-side reveal">
+      <h2 class="sect-title" style="text-align:left">Забронировать столик</h2>
+      <p>Оставьте заявку — и столик на веранде или в зале будет ждать вас. Детский уголок уже разогрет, коктейль охлаждён.</p>
+      <p style="font-style:italic;color:#8A6A4A;font-size:.92rem">Демо-версия: заявка сейчас только отображается на сайте. Для боевого запуска подключим WhatsApp/Telegram-кнопку и уведомления на телефон владельца.</p>
+    </div>
+    <form id="bookForm" class="reveal">
+      <div class="field"><label>Ваше имя</label><input type="text" id="bName" placeholder="Анна" required></div>
+      <div class="field"><label>Телефон</label><input type="tel" id="bPhone" placeholder="+7 (___) ___-__-__" required></div>
+      <div class="field"><label>Дата</label><input type="date" id="bDate" required></div>
+      <div class="field"><label>Время</label><select id="bTime"><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option></select></div>
+      <div class="field"><label>Гостей</label><select id="bGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+      <button type="submit" class="btn" style="border:none;cursor:pointer;width:100%;text-align:center;font-size:1rem">Забронировать</button>
+      <div class="ok-msg" id="okMsg">✓ Столик забронирован! Мы перезвоним вам для подтверждения (демо).</div>
+    </form>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section class="contacts" id="contacts">
+  <h2 class="sect-title reveal">Как нас найти</h2>
+  <div class="c-grid">
+    <div class="c-card reveal">
+      <h3>Часы работы</h3>
+      <ul class="hours">
+        <li><span>Понедельник — Воскресенье</span><span class="t">08:00 – 20:00</span></li>
+        <li><span>Ежедневно</span><span class="t">перерыв 14:00 – 15:00</span></li>
+      </ul>
+      <p class="addr"><b>Адрес:</b> проспект Ильича, 15, Шатура, Московская область<br>
+      <b>Транспорт:</b> остановка «Улица Войкова» — 136 м, Универмаг — 291 м<br>
+      <b>Как добраться:</b> удобно по пути к электричкам на Москву и автобусам в сторону Кривандино</p>
+      <p class="phone-note">* Телефон на карточке не указан — добавим номер владельца после согласования с заказчиком.</p>
+    </div>
+    <div class="map reveal">
+      <iframe src="https://yandex.ru/map-widget/v1/?ll=39.5337%2C55.5667&z=16&text=%D0%A8%D0%B0%D1%82%D1%83%D1%80%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%98%D0%BB%D1%8C%D0%B8%D1%87%D0%B0%2C%2015"
+        allowfullscreen loading="lazy" title="Карта: кафе Вкус детства, Шатура"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Кафе «Вкус детства» · Шатура, проспект Ильича, 15 · Ежедневно 08:00–20:00 (перерыв 14:00–15:00)<br>
+  Демо-версия одностраничного сайта. Фото в демо — стоковые иллюстрации с Wikimedia Commons (свободные лицензии);
+  собственные фотографии кафе и точное меню заменим после передачи материалов заказчиком.
+</footer>
+
+<script>
+// Пузырьки на обложке
+(function(){
+  const box=document.getElementById('bubbles');
+  for(let i=0;i<16;i++){
+    const s=document.createElement('span');
+    const size=8+Math.random()*26;
+    s.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-duration:${9+Math.random()*10}s;animation-delay:${Math.random()*9}s`;
+    box.appendChild(s);
+  }
+})();
+
+// Появление блоков
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Слайдер отзывов
+(function(){
+  const slides=document.querySelectorAll('.slide'),dots=document.getElementById('dots');let i=0;
+  slides.forEach((_,k)=>{const b=document.createElement('button');if(k===0)b.className='on';
+    b.onclick=()=>{go(k)};dots.appendChild(b)});
+  function go(n){i=n;slides.forEach((s,k)=>s.classList.toggle('on',k===n));
+    dots.querySelectorAll('button').forEach((d,k)=>d.classList.toggle('on',k===n))}
+  setInterval(()=>go((i+1)%slides.length),6000);
+})();
+
+// Бронь (демо)
+document.getElementById('bookForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('okMsg').style.display='block';
+  this.querySelectorAll('input,select,button').forEach(el=>el.blur());
+  setTimeout(()=>{document.getElementById('okMsg').scrollIntoView({block:'nearest',behavior:'smooth'})},60);
+});
+</script>
+</body>
+</html>
